@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- The GitHub project link, Releases link, and update check now use `motormaroon/GlowDown` directly.
+
 ## 0.3.2
 
 - **Midnight Ink** replaces the black Dark theme with a deep navy background, slate-blue controls, and warm white text.

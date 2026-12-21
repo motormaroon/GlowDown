@@ -23,7 +23,7 @@ namespace GlowDown
     // "GlowDown/<version>" user agent; downloads are checked against SHA256SUMS.txt.
     static class Updates
     {
-        public const string Repo = "motormaroon/GlowDown-clean";
+        public const string Repo = "motormaroon/GlowDown";
         public const string ApiUrl = "https://api.github.com/repos/" + Repo + "/releases?per_page=30";
         public const string ProjectUrl = "https://github.com/" + Repo;
         public const string PageUrl = ProjectUrl + "/releases";
