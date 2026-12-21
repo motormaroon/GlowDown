@@ -199,7 +199,7 @@ namespace GlowDown
 
         public static string FormatBrightness(double v) { return v < 0 ? "Dim " + (-v).ToString("0") : v.ToString("0") + " %"; }
 
-        // The right-click menu of a preset button (the tray's Preset submenu offers the same).
+        // Right-click a preset button to apply, save or edit that preset.
         public static ContextMenuStrip PresetMenu(Controller c, Preset p)
         {
             var m = new ContextMenuStrip();

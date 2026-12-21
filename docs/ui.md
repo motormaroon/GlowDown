@@ -148,18 +148,23 @@ It also checks once for conflicts and says so: Windows Night light on, a Windows
 ```
 ┌──────────────────────────────────┐
 │  Match room now                  │
+│  Auto: every 10 min           ▸  │──▸  Off / intervals / status / Teach GlowDown…
+│  Presets                      ▸  │──▸  Dark / Lamp / Lit / Reading
+│  Undo learned change             │     (while available)
 │  ──────────────────────────────  │
-│  Preset: Matched              ▸  │──▸  ☾ Dark / 💡 Lamp / ☀ Lit / 📖 Reading
-│  ✓ Auto                          │     ─────  Edit presets…
-│  Invert                          │
-│  HDR                          ▸  │──▸  ● Off  ○ On
 │  Pause                        ▸  │──▸  15 minutes / 1 hour / Until I resume
+│  Reset screen                    │
+│  Display                      ▸  │──▸  Invert / HDR
 │  ──────────────────────────────  │
 │  Settings…                       │
-│  Help                         ▸  │──▸  Check for updates / Open log / About
+│  About GlowDown…                 │
 │  Exit                            │
 └──────────────────────────────────┘
 ```
+
+While paused, **Resume** replaces the **Pause** submenu. **Reset screen** works the same way as in the flyout. Auto is available when the camera is enabled, and HDR appears when supported. To save a look, right-click its preset in the flyout. **About GlowDown…** checks for updates and links to the log.
+
+![GlowDown right-click tray menu in Midnight Ink](images/tray-menu.png)
 
 **Exit** fades the colour filter out and leaves hardware brightness where it is. Brightness and HDR saved at start-up are put back only if the user chooses **Restore my original brightness and HDR on exit** in Settings (off by default).
 
@@ -187,7 +192,7 @@ One window with tabs on the left. Changes apply at once; there's no OK button.
 
 **Notes (0.2.1).** On-screen notes sit in the bottom-right corner by the tray (nudged a little each time, for the OLED), not in the middle of the screen. Every note has an x; a click anywhere on it closes it, and hovering keeps it up. A plain note stays 2.5 s, a "Learned" note 6 s; its Undo also stays in the tray menu ("Undo what was just learned") for 15 minutes. `GlowDown.exe --render-notes <folder>` draws the notes in its own process, so it works while another copy runs.
 
-**About and updates.** The tray's **Help > About GlowDown** opens the themed About tab and checks for a newer published version, including prereleases. About shows the current version and check result and links to the GitHub project and Releases page. Weekly checks are optional. When it finds a newer version, an installed copy offers to download the installer, verify it against SHA256SUMS.txt, and run it. A portable copy offers to open the download page. If GitHub requires sign-in, open **Releases** in your browser.
+**About and updates.** The tray's **About GlowDown…** opens the themed About tab and checks for a newer published version, including prereleases. About shows the current version and check result and links to the GitHub project and Releases page. Weekly checks are optional. When it finds a newer version, an installed copy offers to download the installer, verify it against SHA256SUMS.txt, and run it. A portable copy offers to open the download page. If GitHub requires sign-in, open **Releases** in your browser.
 
 ![GlowDown About in Midnight Ink](images/settings-about.png)
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Reorganized the tray menu. **Reset screen** and **About GlowDown** are available directly, and **Resume** replaces **Pause** while paused. **Auto** contains **Teach GlowDown**, **Display** contains Invert and HDR, and **Presets** lists the looks you can apply.
+
 ## 0.3.3
 
 - The GitHub project link, Releases link, and update check now use `motormaroon/GlowDown` directly.

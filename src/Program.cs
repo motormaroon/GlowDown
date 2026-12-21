@@ -8,7 +8,7 @@ namespace GlowDown
 {
     static class Program
     {
-        public const string Version = "0.3.3";
+        public const string Version = "0.3.4";
         public const string CommandWindowTitle = "GlowDown.Commands";
         const string MutexName = @"Local\GlowDown.SingleInstance";
 

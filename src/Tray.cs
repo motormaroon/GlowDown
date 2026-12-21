@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -315,23 +314,6 @@ namespace GlowDown
         {
             menu.Items.Clear();
             Add(menu.Items, c.Measuring ? "Reading the room…" : "Match room now", () => c.MatchNow(c.S.BlankWhileMeasuring, "menu")).Enabled = !c.Measuring && c.S.CameraEnabled;
-            menu.Items.Add(new ToolStripSeparator());
-
-            var presets = Sub(menu.Items, "Preset: " + (c.ActivePreset ?? (c.LastWhere != null ? "Matched" : "Manual")));
-            foreach (var p in c.S.Presets)
-            {
-                var pp = p;
-                Add(presets, p.Name, () => c.ApplyPreset(pp)).Checked = c.ActivePreset == p.Name;
-            }
-            presets.Add(new ToolStripSeparator());
-            var saveAs = new ToolStripMenuItem("Save current settings as");
-            foreach (var p in c.S.Presets)
-            {
-                var pp = p;
-                Add(saveAs.DropDownItems, p.Name, () => c.SaveToPreset(pp));
-            }
-            presets.Add(saveAs);
-
             if (c.S.CameraEnabled)
             {
                 var auto = Sub(menu.Items, c.S.AutoEnabled ? "Auto: every " + c.AutoMinutes + " min" : "Auto: off");
@@ -343,29 +325,37 @@ namespace GlowDown
                 }
                 auto.Add(new ToolStripSeparator());
                 auto.Add(new ToolStripMenuItem(c.AutoStatus) { Enabled = false });
+                Add(auto, "Teach GlowDown…", OpenTeach).Enabled = !c.Measuring;
             }
-            Add(menu.Items, "Invert", () => c.SetInvert(!c.Target.Invert)).Checked = c.Target.Invert;
+
+            var presets = Sub(menu.Items, "Presets");
+            foreach (var p in c.S.Presets)
+            {
+                var pp = p;
+                Add(presets, p.Name, () => c.ApplyPreset(pp)).Checked = c.ActivePreset == p.Name;
+            }
+            if (c.CanUndoLearn) Add(menu.Items, "Undo learned change", c.UndoLearn);
+            menu.Items.Add(new ToolStripSeparator());
+
+            if (c.Paused)
+                Add(menu.Items, "Resume", c.Resume);
+            else
+            {
+                var pause = Sub(menu.Items, "Pause");
+                Add(pause, "15 minutes", () => c.Pause(TimeSpan.FromMinutes(15), false));
+                Add(pause, "1 hour", () => c.Pause(TimeSpan.FromHours(1), false));
+                Add(pause, "Until I resume", () => c.Pause(null, false));
+            }
+            Add(menu.Items, "Reset screen", c.ResetScreen);
+            var display = Sub(menu.Items, "Display");
+            Add(display, "Invert", () => c.SetInvert(!c.Target.Invert)).Checked = c.Target.Invert;
             bool? hdr = c.HdrState;
             if (hdr.HasValue)
-            {
-                var h = Sub(menu.Items, "HDR");
-                Add(h, "Off", () => c.SetHdr(false)).Checked = !hdr.Value;
-                Add(h, "On", () => c.SetHdr(true)).Checked = hdr.Value;
-            }
-
-            var pause = Sub(menu.Items, c.Paused ? "Paused" + (c.PausedUntil.HasValue ? " until " + c.PausedUntil.Value.ToString("HH:mm") : "") : "Pause");
-            if (c.Paused) Add(pause, "Resume", c.Resume);
-            Add(pause, "15 minutes", () => c.Pause(TimeSpan.FromMinutes(15), false));
-            Add(pause, "1 hour", () => c.Pause(TimeSpan.FromHours(1), false));
-            Add(pause, "Until I resume", () => c.Pause(null, false));
+                Add(display, "HDR", () => c.SetHdr(!c.HdrOn)).Checked = hdr.Value;
 
             menu.Items.Add(new ToolStripSeparator());
-            if (c.CanUndoLearn) Add(menu.Items, "Undo what was just learned", c.UndoLearn);
-            Add(menu.Items, "Teach GlowDown\u2026", OpenTeach).Enabled = c.S.CameraEnabled && !c.Measuring;
             Add(menu.Items, "Settings\u2026", () => OpenSettings(null));
-            var help = Sub(menu.Items, "Help");
-            if (Log.Path != null) Add(help, "Open log", () => Process.Start("notepad.exe", "\"" + Log.Path + "\""));
-            Add(help, "About GlowDown…", () =>
+            Add(menu.Items, "About GlowDown…", () =>
             {
                 OpenSettings("About");
                 c.CheckForUpdates(true);

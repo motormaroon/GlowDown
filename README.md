@@ -31,7 +31,7 @@ A Windows tray utility that makes a laptop screen easier on the eyes, especially
 
 - The camera is used only for a few seconds per reading. GlowDown keeps two numbers from it, how bright and what colour temperature. No picture is saved, shown or sent anywhere.
 - The screen sample is the whole screen shrunk to 32 x 20 pixels and averaged to one number in memory, then discarded.
-- GlowDown checks GitHub for updates when you open **Help > About GlowDown** from the tray, click **Check for updates**, or enable weekly checks. The About tab links to the project and its releases. An installed copy verifies the installer against the release's SHA256 checksums before running it. A portable copy opens the download page.
+- GlowDown checks GitHub for updates when you open **About GlowDown…** from the tray, click **Check for updates**, or enable weekly checks. The About tab links to the project and its releases. An installed copy verifies the installer against the release's SHA256 checksums before running it. A portable copy opens the download page.
 - You can turn off room sensing (Settings > Room sensing) and use presets, hotkeys and the schedule instead.
 
 ## Install
