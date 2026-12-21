@@ -1,0 +1,30 @@
+# Build output
+*.exe
+*.pdb
+dist/
+obj/
+bin/
+
+# Runtime files: these can hold machine-specific details (device paths,
+# hardware readings, local folders), so they never go into the repo.
+*.log
+*.ini
+*.settings.json
+*-output.txt
+*.self-test.txt
+status.txt
+probe/
+scratch/
+
+# Editors and OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Installer test output
+.installer-validation/
